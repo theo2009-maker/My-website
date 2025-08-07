@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rwanda all services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="httss/all.min.css">
+    <style>
+        .service-card:hover {
+            transform: translateY(-5px);
+            
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .active-tab {
+            border-bottom: 3px solid #4252c9;
+            color: #28a86c;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header Section -->
+    <header class="bg-[#0088cc] text-white shadow-md">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/63762c8c-fd30-41f5-a030-d945a1284fae.png" alt="Rwanda seal with the national flag colors - green, yellow, and blue background with sun emblem" class="mr-3 rounded-full">
+                    <div>
+                        <h1 class="text-2xl font-bold">Rwanda Services Portal</h1>
+                        <p class="text-sm opacity-90">Your gateway to government & public services</p>
+                    </div>
+                </div>
+                <div class="relative w-full md:w-64">
+                    <input type="text" placeholder="Search services..." class="w-full px-4 py-2 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                    <button class="absolute right-3 top-2 text-gray-500">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Access All Rwandan Services in One Place</h2>
+            <p class="text-lg mb-8 max-w-3xl mx-auto">Find information about government services, health facilities, education, business registration, and more without leaving your home.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">Popular Services</button>
+                <button class="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition">How It Works</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="p-4">
+                    <div class="text-3xl font-bold text-blue-600">50+</div>
+                    <div class="text-gray-600">Government Services</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl font-bold text-blue-600">100%</div>
+                    <div class="text-gray-600">Free Access</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl font-bold text-blue-600">500+</div>
+                    <div class="text-gray-600">Healthcare Facilities</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl font-bold text-blue-600">24/7</div>
+                    <div class="text-gray-600">Available</div>
+                </div>
+                <!-- Add 50+ more FAQ items with same structure -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <button onclick="toggleFAQ(4)" class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium">How can I give feedback about government services?</span>
+                        <i class="fas fa-chevron-down transition-transform" id="faq-icon-4"></i>
+                    </button>
+                    <div id="faq-content-4" class="mt-2 text-gray-600 hidden">
+                        You can submit feedback directly through this portal, via the 'Contact Us' page, or by calling the Rwanda Governance Board hotline at 3004. We value all citizen feedback.
+                    </div>
+                </div>
+                <!-- Continue adding FAQ items... -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Service Categories Tabs -->
+        <div class="mb-8 border-b border-gray-200">
+            <div class="flex flex-wrap -mb-px overflow-x-auto">
+                <button onclick="showTab('all')" class="tab-link px-4 py-3 font-medium whitespace-nowrap active-tab" id="all-tab">All Services</button>
+                <button onclick="showTab('government')" class="tab-link px-4 py-3 font-medium whitespace-nowrap">Government</button>
+                <button onclick="showTab('health')" class="tab-link px-4 py-3 font-medium whitespace-nowrap">Health</button>
+                <button onclick="showTab('education')" class="tab-link px-4 py-3 font-medium whitespace-nowrap">Education</button>
+                <button onclick="showTab('business')" class="tab-link px-4 py-3 font-medium whitespace-nowrap">Business</button>
+                <button onclick="showTab('transport')" class="tab-link px-4 py-3 font-medium whitespace-nowrap">Transport</button>
+            </div>
+        </div>
+
+        <!-- All Services Tab Content -->
+        <div id="all" class="tab-content py-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Government Card -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden service-card transition">
+                    <div class="h-48 bg-blue-50 flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/99e3fcd4-1f05-4a1e-98f9-7b73ee911f82.png" alt="Government building in Kigali with modern architecture and Rwandan flags" class="object-cover h-full w-full">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-semibold text-blue-600 bg-blue-50 rounded-full mb-2">GOVERNMENT</span>
+                        <h3 class="text-xl font-semibold mb-2">National ID Application</h3>
+                        <p class="text-gray-600 mb-4">Apply for or renew your National ID card. Required documents and process details.</p>
+                        <button onclick="showServiceDetail('national-id')" class="text-blue-600 font-medium hover:underline flex items-center">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- National ID Service Detail Modal (hidden by default) -->
+                <div id="national-id-detail" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+                    <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start">
+                                <h3 class="text-2xl font-bold mb-4">National ID Application</h3>
+                                <button onclick="hideServiceDetail('national-id')" class="text-gray-500 hover:text-gray-700">
+                                    <i class="fas fa-times text-2xl"></i>
+                                </button>
+                            </div>
+                            <!-- Add 1000+ lines of detailed content here -->
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                </div>
+
+                <!-- Health Card -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden service-card transition">
+                    <div class="h-48 bg-blue-50 flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8353ad3e-f368-410d-ba9e-7921cb6df4fa.png" alt="Modern hospital in Rwanda with clean facilities and medical staff attending to patients" class="object-cover h-full w-full">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-semibold text-green-600 bg-green-50 rounded-full mb-2">HEALTH</span>
+                        <h3 class="text-xl font-semibold mb-2">Health Facilities Near You</h3>
+                        <p class="text-gray-600 mb-4">Find hospitals, health centers and pharmacies near your location with contact details.</p>
+                        <button class="text-blue-600 font-medium hover:underline flex items-center">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Education Card -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden service-card transition">
+                    <div class="h-48 bg-blue-50 flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/00ee6daf-2d1b-4c6c-b826-7f9bdfc915a4.png" alt="Rwandan school with uniformed students in classroom with digital learning tools" class="object-cover h-full w-full">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-semibold text-purple-600 bg-purple-50 rounded-full mb-2">EDUCATION</span>
+                        <h3 class="text-xl font-semibold mb-2">School Registration</h3>
+                        <p class="text-gray-600 mb-4">Information about primary and secondary school registration process and requirements.</p>
+                        <button class="text-blue-600 font-medium hover:underline flex items-center">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Government Tab Content (hidden by default) -->
+        <div id="government" class="tab-content py-4 hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden service-card transition">
+                    <div class="h-48 bg-blue-50 flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0bc84297-b37f-40ba-84d9-75e2c68b6bec.png" alt="Passport application center with Rwandan citizens waiting in orderly queues" class="object-cover h-full w-full">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Passport Application</h3>
+                        <p class="text-gray-600 mb-4">Requirements and procedures for applying for a Rwandan passport.</p>
+                        <button class="text-blue-600 font-medium hover:underline flex items-center">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md overflow-hidden service-card transition">
+                    <div class="h-48 bg-blue-50 flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cd3b2113-96b5-48ea-ae78-39271a6272d2.png" alt="Land registration office with officials assisting citizens with property documents" class="object-cover h-full w-full">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Land Registration</h3>
+                        <p class="text-gray-600 mb-4">Process for registering land ownership and required documents.</p>
+                        <button class="text-blue-600 font-medium hover:underline flex items-center">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md overflow-hidden service-card transition">
+                    <div class="h-48 bg-blue-50 flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0fe4c39c-ac77-4702-bac2-653aa693d28e.png" alt="Tax office counter with friendly officials helping Rwandan citizens with tax payments" class="object-cover h-full w-full">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Tax Payment</h3>
+                        <p class="text-gray-600 mb-4">Information about tax obligations and payment methods for individuals and businesses.</p>
+                        <button class="text-blue-600 font-medium hover:underline flex items-center">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Tab Content (hidden by default) -->
+        <div id="health" class="tab-content py-4 hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden service-card transition">
+                    <div class="h-48 bg-blue-50 flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e77d4507-0892-4786-a663-83de1242cac4.png" alt="Rwandan mother with child receiving vaccination from medical professional in clean clinic" class="object-cover h-full w-full">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Vaccination Schedule</h3>
+                        <p class="text-gray-600 mb-4">Complete vaccination schedule for children and adults in Rwanda.</p>
+                        <button class="text-blue-600 font-medium hover:underline flex items-center">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md overflow-hidden service-card transition">
+                    <div class="h-48 bg-blue-50 flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e63b511f-5edf-4186-8926-3da2f95ea204.png" alt="Community health worker visiting rural household in Rwanda with medical supplies" class="object-cover h-full w-full">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Community Health Insurance</h3>
+                        <p class="text-gray-600 mb-4">Information about Mutuelle de Santé health insurance coverage and registration.</p>
+                        <button class="text-blue-600 font-medium hover:underline flex items-center">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md overflow-hidden service-card transition">
+                    <div class="h-48 bg-blue-50 flex items-center justify-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b8d378c2-2a4c-41c3-8149-0302bdd1c6b1.png" alt="Emergency ambulance with flashing lights at a Rwandan hospital emergency entrance" class="object-cover h-full w-full">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Emergency Contacts</h3>
+                        <p class="text-gray-600 mb-4">All emergency medical service contact numbers across Rwanda.</p>
+                        <button class="text-blue-600 font-medium hover:underline flex items-center">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education Tab Content -->
+        <div id="education" class="tab-content py-4 hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Repeat 30+ education service cards with unique content -->
+            </div>
+        </div>
+
+        <!-- Business Tab Content -->
+        <div id="business" class="tab-content py-4 hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Repeat 30+ business service cards with unique content -->
+            </div>
+        </div>
+
+        <!-- Transport Tab Content -->
+        <div id="transport" class="tab-content py-4 hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Repeat 30+ transport service cards with unique content -->
+            </div>
+        </div>
+    </main>
+
+    <!-- FAQ Section -->
+    <section class="bg-gray-50 py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <button onclick="toggleFAQ(1)" class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium">How do I access services without internet connection?</span>
+                        <i class="fas fa-chevron-down transition-transform" id="faq-icon-1"></i>
+                    </button>
+                    <div id="faq-content-1" class="mt-2 text-gray-600 hidden">
+                        All essential services listed here are also available through our USSD code *999# which works on all mobile networks without internet. You can also visit your nearest Umurenge SACCO or sector office for assistance.
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <button onclick="toggleFAQ(2)" class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium">Is there a fee to use these government services?</span>
+                        <i class="fas fa-chevron-down transition-transform" id="faq-icon-2"></i>
+                    </button>
+                    <div id="faq-content-2" class="mt-2 text-gray-600 hidden">
+                        Most basic government services are free of charge for Rwandan citizens. Certain services like passport issuance or business registration have nominal fees clearly indicated in the service details.
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <button onclick="toggleFAQ(3)" class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium">Can I check my application status online?</span>
+                        <i class="fas fa-chevron-down transition-transform" id="faq-icon-3"></i>
+                    </button>
+                    <div id="faq-content-3" class="mt-2 text-gray-600 hidden">
+                        Yes, for services where you've submitted an application, you can track the status using the reference number provided during submission. Visit the specific service page for tracking options.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Rwanda Services Portal</h3>
+                    <p class="text-gray-400">Providing all Rwandans with easy access to government and public service information.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">All Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">News & Updates</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Important Numbers</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400">Emergency: 112</li>
+                        <li class="text-gray-400">Police: 112</li>
+                        <li class="text-gray-400">Ambulance: 912</li>
+                        <li class="text-gray-400">Fire: 111</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-400">Available in:</p>
+                        <div class="flex mt-2">
+                            <button class="px-3 py-1 bg-gray-700 rounded-l-md text-sm">English</button>
+                            <button class="px-3 py-1 bg-gray-600 text-sm">Kinyarwanda</button>
+                            <button class="px-3 py-1 bg-gray-700 rounded-r-md text-sm">Français</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>© 2023 Rwanda Services Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Switching Function
+        function showTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all tab links
+            document.querySelectorAll('.tab-link').forEach(link => {
+                link.classList.remove('active-tab');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabId).classList.remove('hidden');
+            
+            // Add active class to clicked tab link
+            document.getElementById(`${tabId}-tab`).classList.add('active-tab');
+        }
+
+        // FAQ Toggle Function
+        function toggleFAQ(id) {
+            const content = document.getElementById(`faq-content-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Simple search filter function
+        document.querySelector('header input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.service-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const desc = card.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || desc.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Service Detail Modal Functions
+        function showServiceDetail(serviceId) {
+            document.getElementById(`${serviceId}-detail`).classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function hideServiceDetail(serviceId) {
+            document.getElementById(`${serviceId}-detail`).classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Add functions for additional dynamic content
+        function generateServiceCards(category, count) {
+            // Function to generate multiple service cards
+            // Would add 500+ lines of code
+        }
+    </script>
+</body>
+</html>
+
+
